@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Arena Seat View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="arena.css" />
+  </head>
+  <body>
+    <div
+      id="stage"
+      aria-label="3D arena. Use the section list at the top to choose a section with the keyboard."
+    ></div>
+    <div id="loading">Setting up the arena…</div>
+    <header class="top">
+      <div class="brand">Northlight Arena</div>
+      <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+      <label class="sr" for="jump">Jump to a section</label>
+      <select id="jump">
+        <option value="">Jump to a section</option>
+      </select>
+    </header>
+    <div id="tag" hidden></div>
+    <div class="dock">
+      <div id="bar" role="status" aria-live="polite"></div>
+      <p class="note">Sample venue, sections and prices.</p>
+    </div>
+
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="arena.js"></script>
+  </body>
+</html>
