@@ -1,0 +1,250 @@
+/* VOICE: an empty arena at night, calm and cinematic
+   IDEA: the venue's own seat map that you can walk into
+   PICTURE: a live 3D bowl filling the whole screen
+   COLOUR and TYPE: night ink, stadium blue seats, warm suite amber; Space Grotesk + Inter
+   LAYOUT: full-bleed scene, thin brand bar on top, one floating pill at the bottom */
+:root {
+  color-scheme: dark;
+  --bg: #05070b;
+  --ink: #eef1f6;
+  --mute: #a3adbf;
+  --amber: #f6c27a;
+  --line: #283044;
+  --panel: rgba(9, 12, 19, 0.9);
+}
+:root[data-theme='light'],
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  overflow: hidden;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#stage.pointing {
+  cursor: pointer;
+}
+#stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px max(3vw, 14px);
+  background: linear-gradient(180deg, rgba(5, 7, 11, 0.92), rgba(5, 7, 11, 0));
+  pointer-events: none;
+}
+.top > * {
+  pointer-events: auto;
+}
+.brand {
+  font:
+    700 18px/1 'Space Grotesk',
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--mute);
+}
+.crumbs button {
+  background: none;
+  border: 0;
+  color: var(--mute);
+  font: inherit;
+  padding: 10px 6px;
+  min-height: 44px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.crumbs button:hover {
+  color: var(--ink);
+}
+.crumbs .here {
+  color: var(--ink);
+  font-weight: 600;
+  padding: 10px 6px;
+}
+.crumbs .sep {
+  opacity: 0.5;
+}
+select {
+  font:
+    500 16px Inter,
+    sans-serif;
+  color: var(--ink);
+  background: #0d111a;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 14px;
+  min-height: 44px;
+}
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+#tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #0b0e15;
+  border: 1px solid var(--amber);
+  font:
+    600 14px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#tag::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 12px;
+  background: var(--amber);
+}
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(94vw, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+#bar {
+  pointer-events: auto;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 10px 10px 20px;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+#bar .info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+  padding: 4px 0;
+}
+#bar b {
+  font:
+    600 16px 'Space Grotesk',
+    sans-serif;
+  white-space: nowrap;
+}
+#bar span {
+  font-size: 14px;
+  color: var(--mute);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  font:
+    500 15px Inter,
+    sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover {
+  border-color: #46526b;
+}
+.cta {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #14100a;
+  font-weight: 600;
+}
+.cta:hover {
+  background: #ffd79e;
+}
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: #7d889b;
+}
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--mute);
+  font-size: 15px;
+}
+@media (max-width: 600px) {
+  .brand {
+    font-size: 15px;
+  }
+  .crumbs {
+    font-size: 13px;
+    width: 100%;
+  }
+  #bar {
+    border-radius: 20px;
+  }
+}

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Olisemeka Okpaleke, full-stack AI engineer</title>
+    <meta
+      name="description"
+      content="Full-stack AI engineer in Lagos. Try working demos of the AI systems I have built."
+    />
+    <meta property="og:title" content="Olisemeka Okpaleke, full-stack AI engineer" />
+    <meta property="og:description" content="Try working demos of the AI systems I have built." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="me.webp" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <script src="js/splash.js"></script>
+    <header class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <nav>
+        <a href="#work">Work</a><a href="#tools">Tools</a><a href="#experience">Experience</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <div class="say">
+        <h1>Olisemeka Okpaleke</h1>
+        <p>
+          I’m a full-stack AI engineer. I build the model pipeline, the product around it and the
+          interface people touch. Try some of it below.
+        </p>
+        <a class="btn" href="#work">Try my work</a
+        ><a class="btn alt" href="Olisemeka_Okpaleke_CV.pdf" download>Download my CV</a>
+        <div class="soc">
+          <a href="https://github.com/Emeka-Okpaleke" target="_blank" rel="noopener">GitHub</a
+          ><a
+            href="https://www.linkedin.com/in/olisemeka-okpaleke-4b6010447"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+      <img
+        src="me.webp"
+        alt="Olisemeka in a black T-shirt and glasses, leaning on his arms and looking towards his name"
+      />
+    </header>
+    <main>
+      <section id="work">
+        <div class="dd">
+          <div>
+            <div class="who">EnvisionIt, AI Systems and Backend Engineer</div>
+            <h2>Spot the repeats by meaning</h2>
+            <p class="lead">
+              An AI content system can say the same thing a hundred ways. I built the pipeline that
+              turns each item into an embedding, finds the ones that mean the same and keeps one.
+            </p>
+            <div class="res">
+              <div><b>85%</b>less duplicate content</div>
+              <div><b>70%</b>less manual review</div>
+              <div><b>65%+</b>less GPU runtime</div>
+            </div>
+          </div>
+          <div class="lab">
+            <ul class="ex" id="ex">
+              <li data-s="100"><span>Plan your week in five minutes</span><i>original</i></li>
+              <li data-s="96"><span>Plan your whole week in 5 minutes</span><i>96% alike</i></li>
+              <li data-s="90">
+                <span>Five minutes is all it takes to plan your week</span><i>90% alike</i>
+              </li>
+              <li data-s="84" data-o>
+                <span>Track how much water you drink</span><i>84% alike, different meaning</i>
+              </li>
+            </ul>
+            <div class="cnt">
+              <div><b id="kept">1,000</b><span>items kept</span></div>
+              <div><b id="gone">0</b><span>repeats removed</span></div>
+              <div><b id="bad">0</b><span>different items merged by mistake</span></div>
+            </div>
+            <canvas
+              id="dots"
+              role="img"
+              aria-label="Dots grouped by meaning. Raising or lowering the slider merges similar dots."
+            ></canvas>
+            <div class="ctl">
+              <button class="btn" id="run">Remove repeats</button
+              ><input
+                id="th"
+                type="range"
+                min="78"
+                max="100"
+                value="100"
+                aria-label="How similar two items must be to count as repeats"
+              /><span id="tv">100% alike</span>
+            </div>
+            <p class="msg" id="msg" aria-live="polite"></p>
+            <p class="note">A simplified demo with made-up items, tuned to the same 85% result.</p>
+          </div>
+        </div>
+      </section>
+      <section class="ink">
+        <div class="ik">
+          <div>
+            <div class="who">Inkreel, my own product</div>
+            <h2>Type a topic, get a video</h2>
+            <p class="lead">
+              Claude writes the script and the shot plan. The app finds the images, records the
+              voice and renders the video. It’s live, takes payments and has 62 registered users.
+            </p>
+            <p style="margin-top: 26px">
+              <a class="btn" href="https://getinkreel.com" target="_blank" rel="noopener"
+                >Visit getinkreel.com</a
+              >
+            </p>
+          </div>
+          <div class="ph">
+            <video id="vid" playsinline preload="none" aria-label="Inkreel sample video"></video
+            ><button id="play" aria-label="Play the video">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l14-8z" /></svg>
+            </button>
+          </div>
+          <div>
+            <h3 style="margin-bottom: 14px">Made with Inkreel</h3>
+            <ul class="shots" id="shots"></ul>
+            <p class="note" style="margin-top: 14px" id="vmsg">
+              Pick a video to play it. They have sound.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="clip">
+        <div class="who">AuditClip, 2,307 downloads</div>
+        <h2>It shows why it picked the clip</h2>
+        <p class="lead">
+          A desktop app that finds the best moments in a long video and reframes them for phones, on
+          your own PC. I extended an existing codebase and shipped it.
+        </p>
+        <figure>
+          <picture
+            ><source media="(max-width:700px)" srcset="media/scores_m.webp" />
+            <img
+              src="media/scores.webp"
+              alt="AuditClip results: eight clips ranked by score from 45 down to 32, with caption and camera styles above"
+              loading="lazy"
+          /></picture>
+          <figcaption>
+            One long video becomes ranked clips. Each card shows the score, where the clip starts
+            and the platform it suits best.
+          </figcaption>
+        </figure>
+        <div class="cl">
+          <figure>
+            <picture
+              ><source media="(max-width:700px)" srcset="media/audit_m.webp" />
+              <img
+                src="media/audit.webp"
+                alt="AuditClip audit of one clip: 34 overall, with scores for curiosity gap, funniness, hook, shock and value"
+                loading="lazy"
+            /></picture>
+            <figcaption>
+              This clip only scored 34, and the app says why: a weak hook and little surprise.<span
+                class="wide"
+              >
+                The video itself is blurred because it isn’t mine.</span
+              >
+            </figcaption>
+          </figure>
+          <div>
+            <svg
+              class="fr"
+              viewBox="0 0 480 270"
+              role="img"
+              aria-label="A wide video frame with two speakers. The vertical crop follows whoever is talking."
+            >
+              <rect width="480" height="270" fill="#8fb9a2" />
+              <rect y="205" width="480" height="65" fill="#5f8a73" />
+              <g>
+                <path d="M62 270q0-92 62-92t62 92z" fill="#e2452f" />
+                <circle cx="124" cy="132" r="37" fill="#7a4a30" />
+                <path d="M86 130q0-44 38-44t38 44q-20-22-76 0z" fill="#1b120c" />
+              </g>
+              <g>
+                <path d="M294 270q0-92 62-92t62 92z" fill="#17324a" />
+                <circle cx="356" cy="132" r="37" fill="#a8693f" />
+                <path d="M318 138q-6-54 38-54t38 54q-6-28-38-28t-38 28z" fill="#2a1710" />
+              </g>
+              <rect id="shade1" x="0" y="0" width="48" height="270" fill="#0d2417" opacity=".72" />
+              <rect
+                id="shade2"
+                x="200"
+                y="0"
+                width="480"
+                height="270"
+                fill="#0d2417"
+                opacity=".72"
+              />
+              <rect
+                id="crop"
+                x="48"
+                y="3"
+                width="152"
+                height="264"
+                fill="none"
+                stroke="#ffca3a"
+                stroke-width="6"
+              />
+            </svg>
+            <h3 style="margin: 22px 0 8px">It keeps the speaker in shot</h3>
+            <p>
+              The wide video is cropped to a phone shape that follows whoever is talking. Try it on
+              this drawing.
+            </p>
+            <div class="pk" id="pk">
+              <button aria-pressed="false">Left speaker</button
+              ><button aria-pressed="false">Right speaker</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="ar">
+        <div class="arh">
+          <div>
+            <h2>Pick a seat, see the view</h2>
+            <p class="lead">
+              A 3D ticketing demo built with Three.js. Choose a section, step in, and look at the
+              court from the seat you’d be buying.
+            </p>
+          </div>
+          <button class="btn" id="aclose" hidden>Close the arena</button>
+        </div>
+        <div id="arena">
+          <img
+            src="media/seat.jpg"
+            alt="View of the court and scoreboard from a seat in the arena"
+            loading="lazy"
+          /><button class="btn" id="aopen">Open the arena</button>
+        </div>
+      </section>
+      <section id="tools">
+        <h2>Where I’ve used what</h2>
+        <div class="pj" id="pj"></div>
+        <ul class="sk" id="sk"></ul>
+      </section>
+      <section class="mist">
+        <h2>More work</h2>
+        <ul class="more">
+          <li>
+            <h3>GoalPaddy</h3>
+            <div>
+              Early React Native screens for sign-up, login, OTP, onboarding, goal creation and
+              payments. It launched after my contract ended.
+              <a
+                href="https://apps.apple.com/ng/app/goalpaddy-goal-planner/id6749637600"
+                target="_blank"
+                rel="noopener"
+                >See it on the App Store</a
+              >
+            </div>
+          </li>
+          <li>
+            <h3>ScreenSensei</h3>
+            <div>
+              A desktop instructor that marks the next control on screen and checks you did it.
+              Extended from the open-source cue.
+            </div>
+          </li>
+          <li>
+            <h3>Orizon</h3>
+            <div>A multi-tenant client onboarding platform, built for Arno Company.</div>
+          </li>
+        </ul>
+      </section>
+      <section id="experience">
+        <div class="pin">
+          <div class="jh">
+            <h2>Experience</h2>
+            <button id="jall" class="btn alt" aria-pressed="false">Show as a list</button>
+          </div>
+          <div class="jg">
+            <ol class="jl" id="jl">
+              <li>
+                <div class="jy" aria-hidden="true"><span>Feb</span> 2023</div>
+                <h3>Software Engineer</h3>
+                <div class="jc">Figur Africa, Feb 2023 – Jul 2024</div>
+                <p>
+                  Built financial dashboards in React and TypeScript that show investments and
+                  transactions in real time.
+                </p>
+              </li>
+              <li>
+                <div class="jy" aria-hidden="true"><span>Mar</span> 2024</div>
+                <h3>Mobile Application Developer (side contract)</h3>
+                <div class="jc">Stardelite, Mar 2024 – Jun 2025</div>
+                <p>Built React Native apps for iOS and Android, including the early GoalPaddy.</p>
+              </li>
+              <li>
+                <div class="jy" aria-hidden="true"><span>Aug</span> 2024</div>
+                <h3>Software Engineer</h3>
+                <div class="jc">Truparse Nigeria, Aug 2024 – Feb 2025</div>
+                <p>
+                  Shipped features for rental and e-commerce platforms, and made API responses 40%
+                  faster.
+                </p>
+              </li>
+              <li>
+                <div class="jy" aria-hidden="true"><span>Mar</span> 2025</div>
+                <h3>AI Systems and Backend Engineer</h3>
+                <div class="jc">EnvisionIt, Mar 2025 – Jul 2026</div>
+                <p>
+                  Built the deduplication and retrieval pipeline that cut duplicate content by 85%.
+                </p>
+              </li>
+              <li>
+                <div class="jy" aria-hidden="true"><span>Jul</span> 2025</div>
+                <h3>Full Stack Developer, Technical Lead (contract)</h3>
+                <div class="jc">Skills2Evolve, Jul 2025 – Dec 2025</div>
+                <p>Led the build of the company’s learning platform, from concept to launch.</p>
+              </li>
+              <li>
+                <div class="jy" aria-hidden="true"><span>Jul</span> 2026</div>
+                <h3>Digital Solutions and Applications Lead</h3>
+                <div class="jc">Arno Company, Jul 2026 – Nov 2026</div>
+                <p>Owned the applications layer and built Orizon, a client onboarding platform.</p>
+              </li>
+            </ol>
+            <svg
+              id="jsvg"
+              viewBox="0 0 720 470"
+              role="group"
+              aria-label="Career line, choose a company to jump to it"
+            >
+              <path class="base" />
+              <path class="ln" />
+              <g id="jn"></g>
+              <circle id="jd" r="15" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="ft">
+        <div>
+          <h2>Let’s build something useful</h2>
+          <p>
+            Tell me what you’re building. I can help with the AI pipeline, the product around it or
+            the interface people use.
+          </p>
+          <div class="fbt">
+            <a class="btn" href="mailto:olisemekaokpaleke08@gmail.com"
+              >olisemekaokpaleke08@gmail.com</a
+            ><button class="btn alt" id="copy">Copy email</button
+            ><a class="btn alt" href="Olisemeka_Okpaleke_CV.pdf" download>Download my CV</a>
+          </div>
+        </div>
+        <div class="fx">
+          <div>
+            <h3>Find me</h3>
+            <ul>
+              <li>
+                <a href="https://github.com/Emeka-Okpaleke" target="_blank" rel="noopener"
+                  >GitHub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/olisemeka-okpaleke-4b6010447"
+                  target="_blank"
+                  rel="noopener"
+                  >LinkedIn</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>See it live</h3>
+            <ul>
+              <li><a href="https://getinkreel.com" target="_blank" rel="noopener">Inkreel</a></li>
+              <li>
+                <a
+                  href="https://apps.apple.com/ng/app/goalpaddy-goal-planner/id6749637600"
+                  target="_blank"
+                  rel="noopener"
+                  >GoalPaddy</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h3>On this page</h3>
+            <ul>
+              <li><a href="#work">Work</a></li>
+              <li><a href="#tools">Tools</a></li>
+              <li><a href="#experience">Experience</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="fb">
+        <span>© 2026 Olisemeka Okpaleke, Lagos, Nigeria</span><a href="#">Back to top</a>
+      </div>
+      <div class="mark" aria-hidden="true">Olisemeka</div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
